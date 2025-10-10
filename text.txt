@@ -1,0 +1,35 @@
+import React, { useContext, useState } from "react";
+import Store from "./Store";
+import { Link, useNavigate } from "react-router-dom";
+function Form() {
+    const [Data,setData]=useContext(Store);
+
+    const [formdata,setFormData]=useState({name:"",brand:"",price:"" });
+
+    const GetData=(key,event)=>{
+        setFormData({...formdata,[key]:event.target.value});
+    }
+
+    const handleData=()=>{
+
+        setData([...Data,formdata]);
+        setFormData({name:"",brand:"",price:"" });
+
+    }
+
+    return (
+        <form action="">
+            <label htmlFor="">name: </label>
+            <input type="text" onChange={(event) =>GetData("name",event) } name="" id="" /><br /><br />
+            <label htmlFor="">Brand: </label>
+            <input type="text" onChange={(event) =>GetData("brand",event) } /><br /><br />
+            <label htmlFor="">Price: </label>
+            <input type="text" onChange={(event) =>GetData("price",event) } /><br /><br />
+            <label htmlFor="">Chooseimage: </label>
+            <input type="file" />
+
+            <button type="button" onClick={handleData}  >Add Data</button>
+        </form>
+    )
+}
+export default Form;

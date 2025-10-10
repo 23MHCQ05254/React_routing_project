@@ -1,0 +1,13 @@
+.card{
+  height: 400px;
+  width: 300px;
+  border:  2px solid black;
+}
+header div{
+  display:flex;
+  gap: 20px;
+
+}
+.child{
+  border: 2px solid red;
+}
