@@ -11,3 +11,27 @@ header div{
 .child{
   border: 2px solid red;
 }
+.image{
+  width: 100px;
+}
+.formContainer{
+  border: 2px solid black;
+  display:  flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  align-items: center;
+}
+.form-group{
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+}
+form{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 20px;
+}

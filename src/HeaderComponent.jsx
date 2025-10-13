@@ -12,6 +12,7 @@ function HeaderComponent(){
                 </div>
 
             </header>
+            
         </>
     )
 }

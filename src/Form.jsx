@@ -1,47 +1,123 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import './App.css'
 import Store from "./Storage";
 import { useContext } from "react";
 function Form(){
     const {storeData,setStoreData}=useContext(Store);
-    
+    const navigate=useNavigate();
     const [data,setData]=useState(
         {
             name:"",
             brand:"",
-            price:"" 
+            price:"",
+            image:"",
+            description:""
         }
     ); 
     
   
     const GetData=(key,event)=>{
-        setData({...data,[key]:event.target.value});
+        if(key==="image"){
+            const file=event.target.files[0];
+            const path=URL.createObjectURL(file);
+            setData({...data,[key]:path});
+        }
+        else{
+            setData({...data,[key]:event.target.value});
+        }
 
     }
 
-    const handleSubmit=()=>{
+    const handleSubmit = () => {
+        if (!data.name || !data.brand || !data.price || !data.image) {
+            window.alert("Enter all the fields");
+            return;
+        }
+        setStoreData([...storeData, data]);
+        setData({
+            name: "",
+            brand: "",
+            price: "",
+            image: "",
+            description:""
+
+        });
+
+        document.getElementById("image").value = "";
+        window.alert("Successfully added");
+        navigate('/viewData');
+
         
-        setStoreData([...storeData,data]);
-        console.log(storeData);
-    }
+    };
+
     return(
         <>
+            <div className="formContainer">
+                <Link to="/viewData" >ViewData</Link>
+                <form action="">
 
-            <form action="">
-                <label  >name: </label>
-                <input type="text" name="name"  onChange={(event) =>GetData("name",event) }  /><br /><br />
+                    <div className="form-group">
+                        <label htmlFor="name">Name:</label>
+                        <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        value={data.name}
+                        onChange={(event) => GetData("name", event)}
+                        />
+                    </div>
 
-                <label  >Brand: </label>
-                <input type="text" name="brand" onChange={(event) =>GetData("brand",event) } /><br /><br />
+                    <div className="form-group">
+                        <label htmlFor="brand">Brand:</label>
+                        <input
+                        type="text"
+                        id="brand"
+                        name="brand"
+                        value={data.brand}
+                        onChange={(event) => GetData("brand", event)}
+                        />
+                    </div>
 
-                <label  >Price: </label>
-                <input type="text" name="price" onChange={(event) =>GetData("price",event) } /><br /><br />
+                    <div className="form-group">
+                        <label htmlFor="price">Price:</label>
+                        <input
+                        type="number"
+                        id="price"
+                        name="price"
+                        value={data.price}
+                        onChange={(event) => GetData("price", event)}
+                        />
+                    </div>
 
-                <label  >Chooseimage: </label>
-                <input type="file" /> 
+                    <div className="form-group">
+                        <label htmlFor="image">Choose Image:</label>
+                        <input
+                        type="file"
+                        id="image"
+                        onChange={(event) => GetData("image", event)}
+                        />
+                    </div>
 
-                <button type="button" onClick={handleSubmit} >Add Data</button>
-            </form>            
+                    <div className="form-group">
+                        <label htmlFor="description">Description:</label>
+                        <textarea
+                        id="description"
+                        name="description"
+                        placeholder="Enter description..."
+                        value={data.description}
+                        onChange={(event) => GetData("description", event)}
+                        ></textarea>
+                    </div>
+
+                    <button type="button" onClick={handleSubmit}>
+                        Add Data
+                    </button>
+                </form>
+            </div>
+
+                
+    
         </>
     )
 }

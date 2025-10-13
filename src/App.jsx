@@ -7,6 +7,7 @@ import ViewData from './ViewData'
 import Store from './Storage'
 import Form from './Form'
 import HeaderComponent from './HeaderComponent'
+import Detailed_card_info from './Detailed_card_info'
 function App() {
  
   const [storeData,setStoreData]=useState([]);
@@ -16,10 +17,11 @@ function App() {
        <BrowserRouter >
           <Routes>
             
-            <Route path='/' element={<HeaderComponent />}  />
-            <Route path='/addData' element={<Form />} />
-            <Route path='/viewData' element={<ViewData />} />
             
+            <Route path='/' element={<Form />} />
+            <Route path='/viewData' element={<ViewData />} />
+            <Route path='detail-card' element={< Detailed_card_info />} />
+
           </Routes>
 
       </BrowserRouter>
