@@ -14,7 +14,7 @@ function ViewData() {
     navigate(`/detail-card/${index}`);
   }
 
-  
+
   return (
     <>
       <div className="parent">
@@ -24,8 +24,8 @@ function ViewData() {
 
               <div className="child" key={index} onClick={()=>GetInfo(ele,index)} >
                 <img className="image" src={ele.image} alt={ele.name} />
-                <h1>{ele.name}</h1>
-                <p>Price: ₹{ele.price}</p>
+                <h3>{ele.name}</h3>
+                <p>Price : ₹{ele.price}</p>
               </div>
 
             ))

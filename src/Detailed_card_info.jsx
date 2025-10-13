@@ -6,17 +6,21 @@ import { useParams } from "react-router-dom";
 function Detailed_card_info() {
     const { storeData } = useContext(Store);
     const { index } = useParams();
-    console.log(storeData);
+    console.log(storeData);//name ; xxx ,p xx p xx de xx
 
-    ///filter method to filter the element base on idex
     const need = storeData.filter((ele, i) => i == index);
 
     return (
-        <>
-            <h1>id:{index}</h1>
-            <h1>name:{need[0].name}</h1>
-            <img  src={need[0].image} alt=""  />
-        </>
+        <div className="parent">
+            <div className="infoParent">
+                <img src={need[0].image} alt="" />
+                <p><strong>name : </strong>{need[0].name} </p>
+                <p><strong>Brand : </strong>{need[0].brand} </p>
+                <p><strong>Price : </strong>{need[0].price} </p>
+                <p className="description" >{need[0].description} </p>
+            </div>
+        </div>
+
     )
 }
 export default Detailed_card_info;

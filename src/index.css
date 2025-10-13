@@ -1,4 +1,12 @@
+#root{
+    width: 100%;
+    color: white;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+
+    background-image: linear-gradient(to right bottom ,black,rgb(0, 12, 41));
+}
 body{
-    background-image: linear-gradient(to right bottom);
-    color:white;
+    background-image: linear-gradient(to right bottom ,black,rgb(0, 12, 41));
 }

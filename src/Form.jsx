@@ -8,11 +8,11 @@ function Form(){
     const navigate=useNavigate();
     const [data,setData]=useState(
         {
-            name:"",
-            brand:"",
-            price:"",
-            image:"",
-            description:""
+            name    :    "",
+            brand    :    "",
+            price    :    "",
+            image    :    "",
+            description    :    ""
         }
     ); 
     
@@ -21,10 +21,10 @@ function Form(){
         if(key==="image"){
             const file=event.target.files[0];
             const path=URL.createObjectURL(file);
-            setData({...data,[key]:path});
+            setData({...data,[key]    :    path});
         }
         else{
-            setData({...data,[key]:event.target.value});
+            setData({...data,[key]    :    event.target.value});
         }
 
     }
@@ -36,10 +36,10 @@ function Form(){
         }
         setStoreData([...storeData, data]);
         setData({
-            name: "",
-            brand: "",
-            price: "",
-            image: "",
+            name    : "",
+            brand    :"",
+            price   : "",
+            image   :"",
             description:""
 
         });
@@ -54,11 +54,11 @@ function Form(){
     return(
         <>
             <div className="formContainer">
-                <Link to="/viewData" >ViewData</Link>
+                <h1>Add Data...</h1>
                 <form action="">
 
                     <div className="form-group">
-                        <label htmlFor="name">Name:</label>
+                        <label htmlFor="name">Name   :   </label>
                         <input
                         type="text"
                         id="name"
@@ -69,7 +69,7 @@ function Form(){
                     </div>
 
                     <div className="form-group">
-                        <label htmlFor="brand">Brand:</label>
+                        <label htmlFor="brand">Brand   :   </label>
                         <input
                         type="text"
                         id="brand"
@@ -80,7 +80,7 @@ function Form(){
                     </div>
 
                     <div className="form-group">
-                        <label htmlFor="price">Price:</label>
+                        <label htmlFor="price">Price    :    </label>
                         <input
                         type="number"
                         id="price"
@@ -91,7 +91,7 @@ function Form(){
                     </div>
 
                     <div className="form-group">
-                        <label htmlFor="image">Choose Image:</label>
+                        <label htmlFor="image">Choose Image    :    </label>
                         <input
                         type="file"
                         id="image"
@@ -100,7 +100,7 @@ function Form(){
                     </div>
 
                     <div className="form-group">
-                        <label htmlFor="description">Description:</label>
+                        <label htmlFor="description">Description : </label>
                         <textarea
                         id="description"
                         name="description"
@@ -114,6 +114,7 @@ function Form(){
                         Add Data
                     </button>
                 </form>
+                <Link to="/viewData" className="vd" >ViewData</Link>
             </div>
 
                 
