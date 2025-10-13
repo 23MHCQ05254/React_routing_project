@@ -20,7 +20,7 @@ function App() {
             
             <Route path='/' element={<Form />} />
             <Route path='/viewData' element={<ViewData />} />
-            <Route path='detail-card' element={< Detailed_card_info />} />
+            <Route path='/detail-card/:index' element={< Detailed_card_info />} />
 
           </Routes>
 

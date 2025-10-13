@@ -10,11 +10,11 @@ function ViewData() {
   const { storeData, setStoreData } = useContext(Store);
 
   const GetInfo=(ele,index)=>{
-    
-    navigate('/detail-card');
+    console.log(ele);
+    navigate(`/detail-card/${index}`);
   }
 
-
+  
   return (
     <>
       <div className="parent">

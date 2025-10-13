@@ -11,7 +11,7 @@ header div{
 .child{
   border: 2px solid red;
 }
-.image{
+img{
   width: 100px;
 }
 .formContainer{
