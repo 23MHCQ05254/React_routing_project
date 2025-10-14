@@ -14,7 +14,7 @@ function Detailed_card_info() {
         <div className="parent">
             <div className="infoParent">
                 <img src={need[0].image} alt="" />
-                <p><strong>name : </strong>{need[0].name} </p>
+                <p className="description" ><strong>name : </strong>{need[0].name} </p>
                 <p><strong>Brand : </strong>{need[0].brand} </p>
                 <p><strong>Price : </strong>{need[0].price} </p>
                 <p className="description" >{need[0].description} </p>
