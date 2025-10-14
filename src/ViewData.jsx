@@ -14,14 +14,14 @@ function ViewData() {
     navigate(`/detail-card/${index}`);
   }
 
-
   return (
     <>
-      <div className="parent">
+       
+       <div className="parent">
+        <h3  onClick={() => navigate('/detail-card')} style={{position:"absolute",top:"5px",left:"5px",color:"#1e8affff"}} > Form ➤ View</h3>
         {
           storeData.length > 0 ? (
             storeData.map((ele, index) => (
-
               <div className="child" key={index} onClick={()=>GetInfo(ele,index)} >
                 <img className="image" src={ele.image} alt={ele.name} />
                 <h3>{ele.brand}</h3>

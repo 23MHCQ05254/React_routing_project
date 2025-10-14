@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import './App.css'
+import { ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import Store from "./Storage";
 import { useContext } from "react";
 function Form(){
@@ -8,15 +10,14 @@ function Form(){
     const navigate=useNavigate();
     const [data,setData]=useState(
         {
-            name    :    "",
-            brand    :    "",
-            price    :    "",
-            image    :    "",
-            description    :    ""
+            name    :"",
+            brand :"",
+            price: "",
+            image: "",
+            location:"",
+            description:""
         }
-    ); 
-    
-  
+    );
     const GetData=(key,event)=>{
         if(key==="image"){
             const file=event.target.files[0];
@@ -40,12 +41,15 @@ function Form(){
             brand    :"",
             price   : "",
             image   :"",
-            description:""
+            description:"",
+            location:""
 
         });
 
         document.getElementById("image").value = "";
         window.alert("Successfully added");
+       
+
         navigate('/viewData');
 
         
@@ -89,6 +93,16 @@ function Form(){
                         onChange={(event) => GetData("price", event)}
                         />
                     </div>
+                    <div className="form-group">
+                        <label htmlFor="price">Location  :  </label>
+                        <input
+                        type="text"
+                        id="location"
+                        name="location"
+                        value={data.location}
+                        onChange={(event) => GetData("location", event)}
+                        />
+                    </div>
 
                     <div className="form-group">
                         <label htmlFor="image">Choose Image    :    </label>
@@ -113,6 +127,7 @@ function Form(){
                     <button type="button" onClick={handleSubmit}>
                         Add Data
                     </button>
+                    <ToastContainer />
                 </form>
                 <Link to="/viewData" className="vd" >ViewData</Link>
             </div>
