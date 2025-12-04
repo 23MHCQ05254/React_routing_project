@@ -1,9 +1,7 @@
 import { useContext, useEffect, useState } from "react";
 import Store from "./Storage";
 import "./App.css";
-import { Form } from "react-router-dom";
 import { Link, useNavigate } from "react-router-dom";
-import Detailed_card_info from "./Detailed_card_info";
 
 function ViewData() {
   const navigate=useNavigate();
@@ -16,9 +14,8 @@ function ViewData() {
 
   return (
     <>
-       
        <div className="parent">
-        <h3  onClick={() => navigate('/detail-card')} style={{position:"absolute",top:"5px",left:"5px",color:"#1e8affff"}} > Form ➤ View</h3>
+        {/* <h3  onClick={() => navigate('/detail-card')} style={{position:"absolute",top:"5px",left:"5px",color:"#1e8affff"}} ></h3> */}
         {
           storeData.length > 0 ? (
             storeData.map((ele, index) => (
@@ -29,7 +26,7 @@ function ViewData() {
               </div>
 
             ))
-
+                                                                   
           ) : (
             <h1>No data added</h1>
           )
